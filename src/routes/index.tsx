@@ -1,23 +1,40 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SiteHeader } from "../components/site/site-header";
+import { Hero } from "../components/site/hero";
+import { About } from "../components/site/about";
+import { Menu } from "../components/site/menu";
+import { Highlights } from "../components/site/highlights";
+import { Reviews } from "../components/site/reviews";
+import { Gallery } from "../components/site/gallery";
+import { Contact } from "../components/site/contact";
+import { SiteFooter } from "../components/site/site-footer";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "TiBurger | Hambúrguer artesanal de verdade" },
+      { name: "description", content: "Descubra o sabor de um hambúrguer artesanal feito com ingredientes selecionados. Conheça o cardápio TiBurger e peça o seu." },
+      { name: "theme-color", content: "#10100f" },
+      { property: "og:title", content: "TiBurger | Hambúrguer artesanal de verdade" },
+      { property: "og:description", content: "Sabor marcante, ingredientes selecionados e aquele hambúrguer que dá vontade de repetir." },
+      { property: "og:type", content: "website" },
+    ],
+  }),
+  component: HomePage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function HomePage() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main>
+      <SiteHeader />
+      <Hero />
+      <About />
+      <Menu />
+      <Highlights />
+      <Reviews />
+      <Gallery />
+      <Contact />
+      <SiteFooter />
+    </main>
   );
 }
